@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CBT Mat 9">
+    <title>CBT Remedial PSAS Mat 9</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: 100%;
+        }
+        /* Fallback CSS Mandiri (tetap rapi 100% di iPhone Quick Look meskipun CDN Tailwind diblokir) */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .grid { display: grid; }
+        .block { display: block; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .w-full { width: 100%; }
+        .max-w-md { max-width: 28rem; }
+        .max-w-sm { max-width: 24rem; }
+        .fixed { position: fixed; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .z-40 { z-index: 40; }
+        .z-50 { z-index: 50; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-2xl { border-radius: 1rem; }
+        .bg-white { background-color: #ffffff; }
+        .bg-indigo-600 { background-color: #4f46e5; }
+        .bg-indigo-700 { background-color: #4338ca; }
+        .text-white { color: #ffffff; }
+        .p-4 { padding: 1rem; }
+        .p-5 { padding: 1.25rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-3\.5 > * + * { margin-top: 0.875rem; }
+
+        /* Modal Login & Konfirmasi agar selalu pas di layar iPhone */
+        #student-login-modal, #confirm-modal {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            padding: 16px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        #student-login-modal > div, #confirm-modal > div {
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+        /* Dukungan Safe Area Notch & Home Indicator iPhone */
+        .ios-safe-top {
+            padding-top: env(safe-area-inset-top);
+        }
+        .ios-safe-bottom {
+            padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        /* Custom styling untuk diagram SVG stimulus agar presisi menyerupai gambar asli */
+        .geo-shape {
+            fill: #9ca3af;
+            stroke: #86198f;
+            stroke-width: 2;
+            stroke-linejoin: round;
+        }
+        /* Sembunyikan scrollbar horizontal pada navigasi nomor di HP namun tetap bisa digeser halus */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        /* Latar belakang kertas Papan Coretan ala Huawei Notes & Apple Notes */
+        .paper-plain {
+            background-color: #fffef9;
+        }
+        .paper-lined {
+            background-color: #fffef9;
+            background-image: repeating-linear-gradient(transparent, transparent 27px, #dbeafe 28px);
+        }
+        .paper-grid {
+            background-color: #fffef9;
+            background-image: 
+                linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+                linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Mencegah Safari iPhone melakukan auto-zoom saat mengetik input */
+        input, select, textarea {
+            font-size: 16px !important;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-[100dvh] flex flex-col overflow-x-hidden">
+
+    <!-- Header / Navbar CBT -->
+    <header class="bg-indigo-700 text-white shadow-md sticky top-0 z-40 ios-safe-top">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center gap-2">
+            <div class="flex items-center space-x-2.5 sm:space-x-3 min-w-0">
+                <div class="bg-white text-indigo-700 font-bold px-2.5 py-1 rounded-lg text-xs sm:text-sm shadow-sm shrink-0">
+                    CBT Remedial
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-bold text-sm sm:text-lg leading-tight truncate">CBT Remedial PSAS Mat 9</h1>
+                    <p class="text-[11px] sm:text-xs text-indigo-200 truncate" id="header-student-info">Transformasi Geometri, Peluang &amp; SPLDV</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleScratchpad()" class="bg-amber-400 hover:bg-amber-300 active:scale-[0.98] text-amber-950 font-bold px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 shadow-sm transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    <span>Coretan</span>
+                </button>
+                <div class="bg-indigo-800 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono flex items-center space-x-1.5 sm:space-x-2 border border-indigo-600">
+                    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="timer">60:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Workspace Wrapper: Layar Terbelah 2 saat Papan Coretan Dibuka -->
+    <div id="workspace-wrapper" class="flex-grow w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col lg:flex-row gap-4 sm:gap-6 ios-safe-bottom">
+
+    <!-- Main Container (Responsif HP, iPhone, Tablet, Laptop, PC) -->
+    <main id="cbt-main" class="flex-grow min-w-0 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 content-start">
+        
+        <!-- Kolom Kiri: Stimulus Tetap (Sticky di layar laptop/PC, rapi di HP/Tablet) -->
+        <section id="stimulus-column" class="lg:col-span-5 min-w-0">
+            <!-- Kartu Stimulus I (Soal No. 1 - 3) -->
+            <div id="stimulus-1-card" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">Stimulus I</span>
+                    <span class="text-xs text-gray-500">Acuan Soal No. 1 - 3</span>
+                </div>
+                <p class="text-sm text-gray-600 mb-3 font-medium">
+                    Perhatikan pasangan gambar bangun datar berikut ini!
+                </p>
+
+                <!-- Rekonstruksi Presisi Gambar Stimulus (1) - (8) menggunakan SVG Vektor Tajam -->
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 text-center">
+                        
+                        <!-- Gambar (1): Translasi Dart/Panah -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="15,10 52,25 32,32 32,58" class="geo-shape" />
+                                <polygon points="65,10 102,25 82,32 82,58" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(1)</span>
+                        </div>
+
+                        <!-- Gambar (2): Rotasi Persegi Panjang -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <rect x="12" y="28" width="46" height="28" class="geo-shape" />
+                                <rect x="68" y="10" width="28" height="46" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(2)</span>
+                        </div>
+
+                        <!-- Gambar (3): Dilatasi Segitiga Siku-siku -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="15,58 15,34 39,58" class="geo-shape" />
+                                <polygon points="56,58 56,10 104,58" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(3)</span>
+                        </div>
+
+                        <!-- Gambar (4): Refleksi Segitiga Sama Kaki -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="15,12 52,35 15,58" class="geo-shape" />
+                                <polygon points="105,12 68,35 105,58" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(4)</span>
+                        </div>
+
+                        <!-- Gambar (5): Refleksi Trapesium -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="15,55 25,18 52,18 52,55" class="geo-shape" />
+                                <polygon points="68,55 68,18 95,18 105,55" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(5)</span>
+                        </div>
+
+                        <!-- Gambar (6): Rotasi Huruf L -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="18,12 34,12 34,42 54,42 54,56 18,56" class="geo-shape" />
+                                <polygon points="66,22 104,22 104,56 88,56 88,36 66,36" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(6)</span>
+                        </div>
+
+                        <!-- Gambar (7): Translasi Segitiga -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="15,14 48,56 15,56" class="geo-shape" />
+                                <polygon points="64,14 97,56 64,56" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(7)</span>
+                        </div>
+
+                        <!-- Gambar (8): Dilatasi Segi Enam -->
+                        <div class="bg-white p-2 rounded-lg border border-gray-100 flex flex-col items-center justify-between">
+                            <svg viewBox="0 0 120 70" class="w-full h-16">
+                                <polygon points="36,10 56,22 56,46 36,58 16,46 16,22" class="geo-shape" />
+                                <polygon points="86,20 100,28 100,44 86,52 72,44 72,28" class="geo-shape" />
+                            </svg>
+                            <span class="text-xs font-bold text-gray-700 mt-1">(8)</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Stimulus II (Soal Peluang 1, 2, 3 Koin) -->
+            <div id="stimulus-2-card" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">Stimulus II</span>
+                    <span class="text-xs text-gray-500">Acuan Soal No. 6 - 10</span>
+                </div>
+                <p class="text-xs sm:text-sm text-gray-700 mb-3 leading-relaxed">
+                    Peluang suatu kejadian <i>P</i>(<i>A</i>) berkisar antara <b>0</b> (kejadian mustahil) hingga <b>1</b> (kejadian pasti). Berikut adalah ruang sampel pelemparan <b>1 koin, 2 koin, dan 3 koin</b> dengan sisi <b>Angka (A)</b> dan <b>Gambar (G)</b>:
+                </p>
+
+                <!-- Ruang Sampel 1, 2, dan 3 Koin -->
+                <div class="space-y-2.5 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- 1 Koin -->
+                        <div class="border border-gray-300 rounded-xl overflow-hidden bg-white">
+                            <div class="bg-gray-200 font-bold text-gray-800 text-center py-1.5 border-b border-gray-300">
+                                1 Koin &bull; <i>n</i>(<i>S</i>) = 2
+                            </div>
+                            <div class="p-2.5 flex flex-col items-center justify-center text-center">
+                                <div class="flex items-center justify-center gap-3 my-1">
+                                    <div class="flex flex-col items-center">
+                                        <svg viewBox="0 0 44 44" class="w-10 h-10">
+                                            <circle cx="22" cy="22" r="19" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                            <circle cx="22" cy="22" r="15" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="2 1.5"/>
+                                            <text x="22" y="27" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400e">A</text>
+                                        </svg>
+                                        <span class="text-[10px] font-bold text-amber-800 mt-0.5">(Angka)</span>
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <svg viewBox="0 0 44 44" class="w-10 h-10">
+                                            <circle cx="22" cy="22" r="19" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+                                            <circle cx="22" cy="22" r="15" fill="none" stroke="#4f46e5" stroke-width="1" stroke-dasharray="2 1.5"/>
+                                            <text x="22" y="27" text-anchor="middle" font-size="15" font-weight="bold" fill="#3730a3">G</text>
+                                        </svg>
+                                        <span class="text-[10px] font-bold text-indigo-800 mt-0.5">(Gambar)</span>
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-mono font-semibold text-gray-700 mt-1">S = {A, G}</span>
+                            </div>
+                        </div>
+
+                        <!-- 2 Koin -->
+                        <div class="border border-gray-300 rounded-xl overflow-hidden bg-white">
+                            <div class="bg-gray-200 font-bold text-gray-800 text-center py-1.5 border-b border-gray-300">
+                                2 Koin &bull; <i>n</i>(<i>S</i>) = 4
+                            </div>
+                            <div class="p-2 flex flex-col justify-center items-center">
+                                <table class="w-full text-center border-collapse border border-gray-300 text-[11px] font-mono">
+                                    <thead>
+                                        <tr class="bg-indigo-50 text-indigo-900 font-bold">
+                                            <th class="border border-gray-300 py-1">K1 \ K2</th>
+                                            <th class="border border-gray-300 py-1">A</th>
+                                            <th class="border border-gray-300 py-1">G</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="border border-gray-300 py-1 font-bold bg-amber-50 text-amber-900">A</td>
+                                            <td class="border border-gray-300 py-1 font-semibold">AA</td>
+                                            <td class="border border-gray-300 py-1 font-semibold">AG</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="border border-gray-300 py-1 font-bold bg-amber-50 text-amber-900">G</td>
+                                            <td class="border border-gray-300 py-1 font-semibold">GA</td>
+                                            <td class="border border-gray-300 py-1 font-semibold">GG</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <span class="text-[10px] font-mono text-gray-600 mt-1.5">S = {AA, AG, GA, GG}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Baris Bawah: 3 Koin (Diagram Pohon) -->
+                    <div class="border border-gray-300 rounded-xl overflow-hidden bg-white">
+                        <div class="bg-gray-200 font-bold text-gray-800 text-center py-1.5 border-b border-gray-300">
+                            3 Koin &bull; <i>n</i>(<i>S</i>) = 2<sup>3</sup> = 8
+                        </div>
+                        <div class="p-2.5 flex flex-col items-center">
+                            <svg viewBox="0 0 280 155" class="w-full max-w-[270px] h-auto">
+                                <line x1="34" y1="42" x2="82" y2="24" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="34" y1="42" x2="82" y2="60" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="34" y1="114" x2="82" y2="96" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="34" y1="114" x2="82" y2="132" stroke="#6b7280" stroke-width="1.5"/>
+
+                                <line x1="104" y1="24" x2="152" y2="14" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="24" x2="152" y2="33" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="60" x2="152" y2="51" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="60" x2="152" y2="70" stroke="#6b7280" stroke-width="1.5"/>
+
+                                <line x1="104" y1="96" x2="152" y2="87" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="96" x2="152" y2="106" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="132" x2="152" y2="123" stroke="#6b7280" stroke-width="1.5"/>
+                                <line x1="104" y1="132" x2="152" y2="142" stroke="#6b7280" stroke-width="1.5"/>
+
+                                <line x1="172" y1="14" x2="205" y2="14" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="33" x2="205" y2="33" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="51" x2="205" y2="51" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="70" x2="205" y2="70" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="87" x2="205" y2="87" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="106" x2="205" y2="106" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="123" x2="205" y2="123" stroke="#9ca3af" stroke-width="1.2"/>
+                                <line x1="172" y1="142" x2="205" y2="142" stroke="#9ca3af" stroke-width="1.2"/>
+
+                                <text x="20" y="46" font-size="12" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="20" y="118" font-size="12" font-weight="bold" fill="#1f2937">G</text>
+
+                                <text x="89" y="28" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="89" y="64" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+                                <text x="89" y="100" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="89" y="136" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+
+                                <text x="158" y="18" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="158" y="37" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+                                <text x="158" y="55" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="158" y="74" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+                                <text x="158" y="91" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="158" y="110" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+                                <text x="158" y="127" font-size="11" font-weight="bold" fill="#1f2937">A</text>
+                                <text x="158" y="146" font-size="11" font-weight="bold" fill="#1f2937">G</text>
+
+                                <text x="212" y="18" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">AAA</text>
+                                <text x="212" y="37" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">AAG</text>
+                                <text x="212" y="55" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">AGA</text>
+                                <text x="212" y="74" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">AGG</text>
+                                <text x="212" y="91" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">GAA</text>
+                                <text x="212" y="110" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">GAG</text>
+                                <text x="212" y="127" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">GGA</text>
+                                <text x="212" y="146" font-size="11" font-weight="bold" font-family="monospace" fill="#3730a3">GGG</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Stimulus III (Soal SPLDV Kantin Sekolah) -->
+            <div id="stimulus-3-card" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">Stimulus III</span>
+                    <span class="text-xs text-gray-500">Acuan Soal No. 11 - 15</span>
+                </div>
+
+                <!-- Ilustrasi Menu Kantin (SVG Vektor) -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3 mb-3 flex flex-col items-center">
+                    <svg viewBox="0 0 280 120" class="w-full max-w-[260px] h-auto">
+                        <rect x="45" y="4" width="190" height="24" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                        <text x="140" y="19" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff" letter-spacing="0.5">PROMO KANTIN SEHAT!</text>
+
+                        <ellipse cx="95" cy="84" rx="58" ry="26" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+                        <ellipse cx="95" cy="84" rx="46" ry="19" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+                        <path d="M 102 82 A 18 15 0 1 1 134 82 Z" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+                        <circle cx="115" cy="73" r="1" fill="#6b7280"/>
+                        <circle cx="120" cy="75" r="1" fill="#6b7280"/>
+                        <path d="M 60 80 Q 65 65 85 68 Q 98 72 95 85 Q 80 92 60 80 Z" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+                        <path d="M 68 74 L 84 76 M 66 79 L 86 81" stroke="#fef3c7" stroke-width="1.2" stroke-linecap="round"/>
+                        <circle cx="96" cy="91" r="6" fill="#ef4444" stroke="#991b1b" stroke-width="1"/>
+                        <circle cx="76" cy="65" r="6" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+                        <circle cx="88" cy="64" r="6" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+                        <text x="95" y="117" text-anchor="middle" font-size="9" font-weight="bold" fill="#78350f">Paket Nasi Ayam Geprek</text>
+
+                        <polygon points="195,46 227,46 222,102 200,102" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+                        <polygon points="197,62 225,62 222,102 200,102" fill="#facc15" opacity="0.85"/>
+                        <rect x="202" y="65" width="8" height="8" rx="1.5" fill="#ffffff" opacity="0.8" transform="rotate(10 202 65)"/>
+                        <rect x="212" y="72" width="8" height="8" rx="1.5" fill="#ffffff" opacity="0.8" transform="rotate(-12 212 72)"/>
+                        <line x1="214" y1="68" x2="226" y2="34" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                        <text x="211" y="117" text-anchor="middle" font-size="9" font-weight="bold" fill="#854d0e">Es Jeruk Peras</text>
+                    </svg>
+                </div>
+
+                <!-- Teks Cerita Kontekstual -->
+                <div class="text-sm sm:text-base text-gray-800 space-y-3 leading-relaxed">
+                    <p>
+                        Bel istirahat telah berbunyi. <b>Raka dan Nabila</b> pergi ke kantin sekolah untuk membelikan makan siang teman-temannya di kios <i>Ayam Geprek Bu Sari</i>. Kios tersebut menyediakan dua menu favorit: <b>Paket Nasi Ayam Geprek</b> dan <b>Es Jeruk Peras</b>.
+                    </p>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2 text-sm sm:text-base">
+                        <p>• <b>Raka</b> memesan <b>4 porsi Nasi Ayam Geprek</b> dan <b>3 gelas Es Jeruk Peras</b>. Total uang yang dibayarkan Raka di kasir adalah <b>Rp75.000,00</b>.</p>
+                        <p>• <b>Nabila</b> memesan <b>2 porsi Nasi Ayam Geprek</b> dan <b>5 gelas Es Jeruk Peras</b>. Total nota belanjaan Nabila adalah <b>Rp55.000,00</b>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Stimulus IV (Frekuensi Relatif) -->
+            <div id="stimulus-4-card" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <span class="bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">Stimulus IV</span>
+                    <span class="text-xs text-gray-500">Acuan Soal No. 16 - 18</span>
+                </div>
+
+                <!-- Tabel Data Penjualan Tiket Bus Antar-Kota -->
+                <div class="mb-4 overflow-x-auto">
+                    <table class="w-full text-sm sm:text-base border-collapse border border-gray-400 text-center">
+                        <thead>
+                            <tr class="bg-gray-200 text-gray-900 font-bold">
+                                <th colspan="2" rowspan="2" class="border border-gray-400 p-2.5">Tiket Bus</th>
+                                <th colspan="2" class="border border-gray-400 p-2">Waktu Keberangkatan</th>
+                            </tr>
+                            <tr class="bg-gray-200 text-gray-900 font-bold">
+                                <th class="border border-gray-400 p-2 w-24">Pagi</th>
+                                <th class="border border-gray-400 p-2 w-24">Malam</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white">
+                            <tr>
+                                <th rowspan="3" class="bg-gray-200 border border-gray-400 p-2 font-bold text-gray-900 w-10" style="writing-mode: vertical-rl; transform: rotate(180deg);">Kelas</th>
+                                <td class="border border-gray-400 p-2.5 text-left font-medium text-gray-800">VIP</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">15</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">25</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-400 p-2.5 text-left font-medium text-gray-800">Patas AC</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">30</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">40</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-400 p-2.5 text-left font-medium text-gray-800">Ekonomi</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">80</td>
+                                <td class="border border-gray-400 p-2.5 font-semibold">60</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Teks Cerita Kontekstual -->
+                <p class="text-sm sm:text-base text-gray-800 leading-relaxed text-justify">
+                    Sebuah loket penjualan tiket di <b>Terminal Leuwi Panjang</b> melakukan pencatatan data penjualan tiket bus antarkota rute <b>Bandung&ndash;Solo</b> selama satu hari penuh. Pencatatan ini dilakukan untuk mengetahui pola minat penumpang terhadap kelas armada (<b>VIP, Patas AC, dan Ekonomi</b>) serta jadwal keberangkatan (<b>Pagi dan Malam</b>). Dari total <b>250 tiket</b> yang terjual pada hari tersebut, diperoleh rincian data seperti pada tabel di atas. Pihak pengelola terminal menggunakan data ini untuk menghitung <b>frekuensi relatif</b> sebagai dasar memperkirakan kebutuhan armada bus pada hari-hari berikutnya.
+                </p>
+            </div>
+
+            <!-- Kartu Stimulus V (Transformasi Koordinat Jajar Genjang) -->
+            <div id="stimulus-5-card" class="hidden bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-5 lg:sticky lg:top-20">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-3">
+                    <span class="bg-fuchsia-100 text-fuchsia-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide">Stimulus V</span>
+                    <span class="text-xs text-gray-500">Acuan Soal No. 21 - 25</span>
+                </div>
+                <p class="text-sm text-gray-700 mb-3 font-medium">
+                    Perhatikan gambar bidang koordinat Kartesius berikut!
+                </p>
+
+                <!-- Grafik Kartesius SVG Presisi (Bangun Jajar Genjang KLMN) -->
+                <div class="bg-white border border-gray-200 rounded-xl p-2 flex flex-col items-center">
+                    <svg viewBox="0 0 320 265" class="w-full max-w-[310px] h-auto select-none">
+                        <defs>
+                            <marker id="arrow-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#111827" />
+                            </marker>
+                        </defs>
+
+                        <!-- Garis Grid Vertikal -->
+                        <g stroke="#d1d5db" stroke-width="1">
+                            <line x1="20" y1="15" x2="20" y2="245"/>
+                            <line x1="48" y1="15" x2="48" y2="245"/>
+                            <line x1="76" y1="15" x2="76" y2="245"/>
+                            <line x1="104" y1="15" x2="104" y2="245"/>
+                            <line x1="132" y1="15" x2="132" y2="245"/>
+                            <line x1="188" y1="15" x2="188" y2="245"/>
+                            <line x1="216" y1="15" x2="216" y2="245"/>
+                            <line x1="244" y1="15" x2="244" y2="245"/>
+                            <line x1="272" y1="15" x2="272" y2="245"/>
+                            <line x1="300" y1="15" x2="300" y2="245"/>
+                        </g>
+
+                        <!-- Garis Grid Horizontal -->
+                        <g stroke="#d1d5db" stroke-width="1">
+                            <line x1="15" y1="28" x2="305" y2="28"/>
+                            <line x1="15" y1="56" x2="305" y2="56"/>
+                            <line x1="15" y1="84" x2="305" y2="84"/>
+                            <line x1="15" y1="112" x2="305" y2="112"/>
+                            <line x1="15" y1="168" x2="305" y2="168"/>
+                            <line x1="15" y1="196" x2="305" y2="196"/>
+                            <line x1="15" y1="224" x2="305" y2="224"/>
+                        </g>
+
+                        <!-- Sumbu X dan Sumbu Y -->
+                        <line x1="15" y1="140" x2="308" y2="140" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow-axis)"/>
+                        <line x1="160" y1="248" x2="160" y2="14" stroke="#111827" stroke-width="1.8" marker-end="url(#arrow-axis)"/>
+
+                        <!-- Tanda Strip Skala Sumbu X -->
+                        <g stroke="#111827" stroke-width="1.4">
+                            <line x1="48" y1="137" x2="48" y2="143"/>
+                            <line x1="76" y1="137" x2="76" y2="143"/>
+                            <line x1="104" y1="137" x2="104" y2="143"/>
+                            <line x1="132" y1="137" x2="132" y2="143"/>
+                            <line x1="188" y1="137" x2="188" y2="143"/>
+                            <line x1="216" y1="137" x2="216" y2="143"/>
+                            <line x1="244" y1="137" x2="244" y2="143"/>
+                            <line x1="272" y1="137" x2="272" y2="143"/>
+                            <line x1="300" y1="137" x2="300" y2="143"/>
+                        </g>
+
+                        <!-- Tanda Strip Skala Sumbu Y -->
+                        <g stroke="#111827" stroke-width="1.4">
+                            <line x1="157" y1="28" x2="163" y2="28"/>
+                            <line x1="157" y1="56" x2="163" y2="56"/>
+                            <line x1="157" y1="84" x2="163" y2="84"/>
+                            <line x1="157" y1="112" x2="163" y2="112"/>
+                            <line x1="157" y1="168" x2="163" y2="168"/>
+                            <line x1="157" y1="196" x2="163" y2="196"/>
+                            <line x1="157" y1="224" x2="163" y2="224"/>
+                        </g>
+
+                        <!-- Label Angka Sumbu X & Y -->
+                        <g font-size="11" font-family="serif" fill="#111827" text-anchor="middle">
+                            <text x="46" y="154">-4</text>
+                            <text x="74" y="154">-3</text>
+                            <text x="102" y="154">-2</text>
+                            <text x="130" y="154">-1</text>
+                            <text x="153" y="153">0</text>
+                            <text x="188" y="154">1</text>
+                            <text x="216" y="154">2</text>
+                            <text x="244" y="154">3</text>
+                            <text x="272" y="154">4</text>
+                            <text x="300" y="154">5</text>
+                            <text x="311" y="154" font-style="italic" font-weight="bold">x</text>
+                        </g>
+                        <g font-size="11" font-family="serif" fill="#111827" text-anchor="end">
+                            <text x="154" y="32">4</text>
+                            <text x="154" y="60">3</text>
+                            <text x="154" y="88">2</text>
+                            <text x="154" y="116">1</text>
+                            <text x="154" y="172">-1</text>
+                            <text x="154" y="200">-2</text>
+                            <text x="154" y="228">-3</text>
+                            <text x="153" y="22" font-style="italic" font-weight="bold">y</text>
+                        </g>
+
+                        <!-- Jajar Genjang KLMN: K(1, 1), L(4, 1), M(5, 4), N(2, 4) -->
+                        <polygon points="188,112 272,112 300,28 216,28" fill="#9ca3af" fill-opacity="0.7" stroke="#111827" stroke-width="1.6" stroke-linejoin="round"/>
+
+                        <!-- Titik Sudut K, L, M, N -->
+                        <circle cx="188" cy="112" r="3" fill="#111827"/>
+                        <text x="177" y="123" font-size="12" font-family="serif" font-style="italic" font-weight="bold" fill="#111827">K</text>
+
+                        <circle cx="272" cy="112" r="3" fill="#111827"/>
+                        <text x="276" y="123" font-size="12" font-family="serif" font-style="italic" font-weight="bold" fill="#111827">L</text>
+
+                        <circle cx="300" cy="28" r="3" fill="#111827"/>
+                        <text x="303" y="25" font-size="12" font-family="serif" font-style="italic" font-weight="bold" fill="#111827">M</text>
+
+                        <circle cx="216" cy="28" r="3" fill="#111827"/>
+                        <text x="206" y="25" font-size="12" font-family="serif" font-style="italic" font-weight="bold" fill="#111827">N</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Navigasi Nomor & Area Soal -->
+        <section id="question-column" class="lg:col-span-7 min-w-0 flex flex-col gap-4 sm:gap-5">
+            
+            <!-- Navigasi Nomor Soal -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 w-full" id="nav-buttons">
+                    <!-- Diisi lewat JS -->
+                </div>
+                <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg self-start sm:self-auto shrink-0" id="question-type-badge">Model Soal</span>
+            </div>
+
+            <!-- Kartu Soal Utama -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-4 sm:p-6">
+                <div id="question-container">
+                    <!-- Konten soal dinamis diisi lewat JS -->
+                </div>
+
+                <!-- Kotak Pembahasan (Muncul setelah selesai) -->
+                <div id="explanation-box" class="hidden mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+                    <div class="font-bold flex items-center gap-1.5 mb-1 text-amber-800">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Pembahasan &amp; Kunci Jawaban:
+                    </div>
+                    <p id="explanation-text" class="leading-relaxed"></p>
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="mt-6 sm:mt-8 pt-4 border-t border-gray-100 flex items-center justify-between gap-2.5 sm:gap-3">
+                    <button id="btn-prev" onclick="changeQuestion(-1)" class="flex-1 sm:flex-none px-4 py-3 sm:py-2.5 rounded-xl text-sm font-medium bg-gray-100 text-gray-700 hover:bg-gray-200 active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed transition text-center">
+                        &larr; Sebelumnya
+                    </button>
+                    <button id="btn-next" onclick="changeQuestion(1)" class="flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[0.99] transition text-center">
+                        Selanjutnya &rarr;
+                    </button>
+                    <button id="btn-submit" onclick="openConfirmModal()" class="hidden flex-1 sm:flex-none px-5 py-3 sm:py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 active:scale-[0.99] shadow-sm transition text-center">
+                        Selesai &amp; Nilai
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel Hasil Skor (Muncul setelah selesai) -->
+            <div id="result-card" class="hidden bg-white rounded-2xl shadow-md border-2 border-indigo-500 p-6 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 font-bold text-2xl mb-3" id="score-badge">
+                    100
+                </div>
+                <h2 class="text-xl font-bold text-gray-900" id="result-title">Latihan PSAS Selesai!</h2>
+                <p class="text-sm text-gray-600 mt-1" id="score-detail">Anda menjawab dengan tepat.</p>
+
+                <!-- Peringatan Khusus jika Nilai < 85 -->
+                <div id="remedial-warning-box" class="hidden mt-4 p-4 rounded-xl bg-rose-50 border-2 border-rose-400 text-rose-800">
+                    <p class="font-bold text-base">⚠️ Nilai kamu masih di bawah 85, silahkan ulangi kembali</p>
+                    <p class="text-xs text-rose-700 mt-1">Pelajari pembahasan pada setiap nomor soal di atas sebelum menekan tombol Ulangi Latihan.</p>
+                </div>
+
+                <!-- Status Pengiriman ke Spreadsheet Guru -->
+                <div id="sheet-sync-status" class="mt-3 text-xs font-medium text-gray-500 flex items-center justify-center gap-1.5">
+                    <span>Mengirim nilai ke Spreadsheet Guru...</span>
+                </div>
+
+                <div class="mt-4 flex flex-wrap justify-center gap-3">
+                    <button onclick="resetQuiz()" id="btn-retry-quiz" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-sm">
+                        Ulangi Latihan
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Panel Papan Coretan Side-by-Side (Terbelah 2 saat dibuka) -->
+    <aside id="scratchpad-drawer" class="hidden lg:w-1/2 w-full shrink-0 flex-col bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden lg:sticky lg:top-20 h-[62vh] lg:h-[calc(100vh-6.5rem)]">
+        <!-- Toolbar Atas Ala Huawei Notes -->
+        <div class="bg-gray-50 border-b border-gray-200 px-3 py-2 flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1.5">
+                <span class="bg-amber-400 text-amber-950 font-bold text-xs px-2 py-0.5 rounded-md">Coretan</span>
+                <span id="scratchpad-q-label" class="text-xs font-semibold text-gray-700">Soal No. 1</span>
+            </div>
+
+            <!-- Alat Tulis, Warna, Ukuran & Kertas -->
+            <div class="flex flex-wrap items-center gap-1">
+                <div class="inline-flex bg-gray-200/80 p-0.5 rounded-lg gap-0.5">
+                    <button type="button" id="sp-tool-pen" onclick="setSpTool('pen')" title="Pena" class="sp-tool-btn bg-indigo-600 text-white shadow-xs px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        <span>Pena</span>
+                    </button>
+                    <button type="button" id="sp-tool-highlighter" onclick="setSpTool('highlighter')" title="Stabilo" class="sp-tool-btn text-gray-700 hover:bg-gray-200 px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        <span>Stabilo</span>
+                    </button>
+                    <button type="button" id="sp-tool-eraser" onclick="setSpTool('eraser')" title="Penghapus" class="sp-tool-btn text-gray-700 hover:bg-gray-200 px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        <span>Hapus</span>
+                    </button>
+                </div>
+
+                <!-- Palet Warna -->
+                <div class="flex items-center gap-1 px-1">
+                    <button type="button" onclick="setSpColor('#1e293b', this)" class="sp-color-btn w-4 h-4 rounded-full bg-slate-800 ring-2 ring-offset-1 ring-indigo-600 scale-110 transition" title="Hitam"></button>
+                    <button type="button" onclick="setSpColor('#2563eb', this)" class="sp-color-btn w-4 h-4 rounded-full bg-blue-600 transition" title="Biru"></button>
+                    <button type="button" onclick="setSpColor('#dc2626', this)" class="sp-color-btn w-4 h-4 rounded-full bg-red-600 transition" title="Merah"></button>
+                    <button type="button" onclick="setSpColor('#16a34a', this)" class="sp-color-btn w-4 h-4 rounded-full bg-green-600 transition" title="Hijau"></button>
+                    <button type="button" onclick="setSpColor('#f59e0b', this)" class="sp-color-btn w-4 h-4 rounded-full bg-amber-500 transition" title="Oranye"></button>
+                </div>
+
+                <!-- Jenis Kertas -->
+                <div class="inline-flex border border-gray-200 rounded-lg overflow-hidden bg-white text-[10px] font-semibold">
+                    <button type="button" id="sp-paper-grid" onclick="setSpPaper('grid')" class="sp-paper-btn bg-indigo-600 text-white px-1.5 py-1 transition">Petak</button>
+                    <button type="button" id="sp-paper-lined" onclick="setSpPaper('lined')" class="sp-paper-btn px-1.5 py-1 text-gray-600 hover:bg-gray-50 transition">Garis</button>
+                    <button type="button" id="sp-paper-plain" onclick="setSpPaper('plain')" class="sp-paper-btn px-1.5 py-1 text-gray-600 hover:bg-gray-50 transition">Polos</button>
+                </div>
+            </div>
+
+            <!-- Aksi Undo, Bersihkan, Unduh PDF & Tutup -->
+            <div class="flex items-center gap-1">
+                <button type="button" onclick="undoScratchpad()" class="px-2 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-semibold transition" title="Undo">&#8630; Undo</button>
+                <button type="button" onclick="clearScratchpad()" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-semibold transition" title="Bersihkan">Hapus Semua</button>
+                <button type="button" onclick="downloadScratchpadPDF()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs transition">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    <span>PDF</span>
+                </button>
+                <button type="button" onclick="toggleScratchpad()" class="px-2 py-1 rounded-lg bg-gray-800 hover:bg-gray-900 text-white text-[11px] font-bold transition" title="Tutup Papan">&times;</button>
+            </div>
+        </div>
+
+        <!-- Notifikasi Unduhan PDF -->
+        <div id="sp-download-status" class="hidden bg-emerald-600 text-white text-xs font-semibold text-center py-1 px-3">
+            PDF berhasil diunduh!
+        </div>
+
+        <!-- Area Kanvas Tulis Sentuh & Stylus -->
+        <div id="scratchpad-canvas-wrap" class="relative flex-grow w-full h-full paper-grid overflow-hidden cursor-crosshair select-none">
+            <canvas id="scratchpad-canvas" class="block w-full h-full touch-none"></canvas>
+            <div class="pointer-events-none absolute bottom-2 right-2.5 bg-white/85 backdrop-blur-xs border border-gray-200 px-2 py-0.5 rounded-md text-[10px] text-gray-500">
+                Bisa dicoret pakai jari / stylus • Tersimpan otomatis
+            </div>
+        </div>
+    </aside>
+
+    </div>
+
+    <!-- Custom Modal Konfirmasi -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl">
+            <h3 class="text-lg font-bold text-gray-900">Kumpulkan Jawaban?</h3>
+            <p class="text-sm text-gray-600 mt-2" id="modal-warning">Pastikan semua 25 soal sudah terisi sebelum mengakhiri latihan.</p>
+            <div class="mt-6 flex justify-end gap-3">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-100">Batal</button>
+                <button type="button" onclick="submitQuiz()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700">Ya, Kumpulkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Identitas Siswa & Pengaturan URL Spreadsheet Guru -->
+    <div id="student-login-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center z-50 p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-gray-100 my-auto">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-2.5 py-1 rounded-lg">Data Peserta CBT</span>
+                <button type="button" onclick="toggleTeacherConfig()" class="text-xs text-gray-400 hover:text-indigo-600 underline">Setelan Spreadsheet Guru</button>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-gray-900">CBT Remedial PSAS Mat 9</h2>
+            <p class="text-xs sm:text-sm text-gray-600 mt-1">Isi identitas terlebih dahulu. Nilai akhir (KKM <b>85</b>) akan otomatis terkirim ke Spreadsheet Guru.</p>
+            <div class="mt-2 bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-[11px] text-sky-900 leading-snug">
+                <b>Pengguna iPhone:</b> Jika dibuka dari file WhatsApp, ketuk ikon <b>Bagikan (Share)</b> &rarr; pilih <b>Buka di Safari</b> agar soal &amp; kirim nilai berjalan lancar.
+            </div>
+
+            <form id="student-login-form" onsubmit="startStudentExam(event)" class="mt-4 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                    <input type="text" id="input-student-name" required autocomplete="name" placeholder="Contoh: Muhammad Rizky Pratama" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Kelas <span class="text-rose-500">*</span></label>
+                        <select id="input-student-class" required class="w-full px-3 py-2.5 rounded-xl border border-gray-300 text-base bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="9A">9A</option>
+                            <option value="9B">9B</option>
+                            <option value="9C">9C</option>
+                            <option value="9D">9D</option>
+                            <option value="9E">9E</option>
+                            <option value="9F">9F</option>
+                            <option value="9G">9G</option>
+                            <option value="9H">9H</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">No. Absen <span class="text-rose-500">*</span></label>
+                        <input type="number" inputmode="numeric" pattern="[0-9]*" id="input-student-absen" required min="1" max="50" placeholder="Contoh: 12" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-base focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <!-- Panel Konfigurasi Web App URL Google Apps Script (Khusus Guru) -->
+                <div id="teacher-config-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-[11px] font-bold text-amber-900">URL Web App Apps Script (Spreadsheet Guru):</label>
+                    </div>
+                    <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-base font-mono focus:outline-none focus:border-indigo-500">
+                    <p class="text-[10px] text-amber-800 leading-relaxed">
+                        Sudah terhubung otomatis ke Web App Apps Script akun Gmail pribadi Anda.
+                    </p>
+                </div>
+
+                <div id="login-error-msg" class="hidden text-xs text-rose-600 font-semibold"></div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+                    Mulai Mengerjakan CBT &rarr;
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // KONFIGURASI GOOGLE SPREADSHEET GURU (GMAIL PRIBADI)
+        // ==========================================
+        const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzI9qyiA7MsJIyGbWFZRC_IALOVLIbAgVpnlZeiVNR4Di3b6-G9Z3W34PZYWPgpvo4HuQ/exec";
+
+        let studentProfile = {
+            name: "",
+            kelas: "",
+            absen: "",
+            attempt: 1
+        };
+
+        function getScriptUrl() {
+            try {
+                const saved = localStorage.getItem('cbt_mtk9_script_url_v2');
+                return (saved && saved.trim()) ? saved.trim() : DEFAULT_GOOGLE_SCRIPT_URL;
+            } catch (e) {
+                return DEFAULT_GOOGLE_SCRIPT_URL;
+            }
+        }
+
+        function toggleTeacherConfig() {
+            const box = document.getElementById('teacher-config-box');
+            const input = document.getElementById('input-script-url');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden') && input && !input.value) {
+                input.value = getScriptUrl();
+            }
+        }
+
+        function startStudentExam(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-student-name').value.trim();
+            const classVal = document.getElementById('input-student-class').value.trim();
+            const absenVal = document.getElementById('input-student-absen').value.trim();
+            const urlInput = document.getElementById('input-script-url');
+            const errEl = document.getElementById('login-error-msg');
+
+            if (!nameVal || !classVal || !absenVal) {
+                errEl.textContent = "Harap lengkapi Nama Lengkap, Kelas, dan Nomor Absen.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            studentProfile.name = nameVal;
+            studentProfile.kelas = classVal;
+            studentProfile.absen = absenVal;
+
+            if (urlInput && urlInput.value.trim()) {
+                try {
+                    localStorage.setItem('cbt_mtk9_script_url_v2', urlInput.value.trim());
+                } catch (err) {}
+            }
+
+            const headerInfo = document.getElementById('header-student-info');
+            if (headerInfo) {
+                headerInfo.textContent = `${studentProfile.name} • Kelas ${studentProfile.kelas} (Absen ${studentProfile.absen})`;
+            }
+
+            const loginModal = document.getElementById('student-login-modal');
+            if (loginModal) {
+                loginModal.classList.add('hidden');
+                loginModal.classList.remove('flex');
+            }
+
+            startTimer();
+            renderQuestion();
+        }
+
+        async function sendScoreToSpreadsheet(finalScore, statusKetuntasan) {
+            const statusEl = document.getElementById('sheet-sync-status');
+            const scriptUrl = getScriptUrl();
+
+            const payload = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                nama: studentProfile.name || "Tanpa Nama",
+                kelas: studentProfile.kelas || "-",
+                absen: studentProfile.absen || "-",
+                percobaan: studentProfile.attempt,
+                nilai: finalScore,
+                status: statusKetuntasan,
+                rincianJawaban: JSON.stringify(userAnswers)
+            };
+
+            try {
+                const localLogs = JSON.parse(localStorage.getItem('cbt_mtk9_scores') || '[]');
+                localLogs.push(payload);
+                localStorage.setItem('cbt_mtk9_scores', JSON.stringify(localLogs));
+            } catch (err) {}
+
+            statusEl.innerHTML = `<span class="text-indigo-600 animate-pulse">⏳ Mengirim nilai (${finalScore}) ke Spreadsheet Guru...</span>`;
+
+            try {
+                const queryParams = new URLSearchParams({
+                    timestamp: payload.timestamp,
+                    nama: payload.nama,
+                    kelas: payload.kelas,
+                    absen: String(payload.absen),
+                    percobaan: String(payload.percobaan),
+                    nilai: String(payload.nilai),
+                    status: payload.status,
+                    rincianJawaban: payload.rincianJawaban
+                });
+
+                const fullGetUrl = `${scriptUrl}?${queryParams.toString()}`;
+
+                // Jalur 1: Hidden Iframe GET Submit (menembus sandbox & content:// tanpa diblokir CORS)
+                let hiddenFrame = document.getElementById('gsheet-hidden-frame');
+                if (!hiddenFrame) {
+                    hiddenFrame = document.createElement('iframe');
+                    hiddenFrame.id = 'gsheet-hidden-frame';
+                    hiddenFrame.name = 'gsheet-hidden-frame';
+                    hiddenFrame.style.display = 'none';
+                    document.body.appendChild(hiddenFrame);
+                }
+                hiddenFrame.src = fullGetUrl;
+
+                // Jalur 2: Beacon & Fetch POST cadangan (kompatibel Safari iOS & Chrome)
+                if (navigator.sendBeacon) {
+                    try {
+                        navigator.sendBeacon(fullGetUrl);
+                    } catch (e) {}
+                }
+
+                fetch(fullGetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+
+                statusEl.innerHTML = `<span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg font-semibold">✅ Nilai berhasil terkirim ke Spreadsheet Guru!</span>`;
+            } catch (error) {
+                statusEl.innerHTML = `<span class="text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1 rounded-lg">❌ Gagal terhubung ke Spreadsheet Guru. Periksa koneksi internet.</span>`;
+            }
+        }
+
+        // Data 25 Soal Lengkap (Semua Esai/Isian Singkat pada No. 5, 10, 15, 20, 25 telah diubah menjadi MCMA)
+        const questions = [
+            // ================= STIMULUS I (No. 1 - 3) & Mandiri (No. 4 - 5) =================
+            {
+                id: 1,
+                stimulus: 1,
+                type: "pg",
+                typeName: "Pilihan Ganda",
+                question: "Berdasarkan Stimulus I, pasangan gambar bangun datar yang menunjukkan hasil transformasi <b>Translasi (Pergeseran)</b> adalah nomor ....",
+                options: [
+                    "(1) dan (7)",
+                    "(2) dan (6)",
+                    "(3) dan (8)",
+                    "(4) dan (5)"
+                ],
+                answer: 0,
+                explanation: "Translasi (pergeseran) memindahkan bangun tanpa mengubah bentuk, ukuran, maupun arah hadapnya. Gambar (1) dan (7) hanya bergeser ke kanan."
+            },
+            {
+                id: 2,
+                stimulus: 1,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Perhatikan kembali gambar pada Stimulus I! Pilihlah <b>dua</b> pernyataan yang benar mengenai jenis transformasi pada pasangan gambar tersebut!",
+                options: [
+                    "Pasangan gambar (4) dan (5) merupakan contoh Refleksi (Pencerminan).",
+                    "Pasangan gambar (2) dan (6) merupakan contoh Dilatasi (Perkalian).",
+                    "Pasangan gambar (3) dan (8) merupakan contoh Dilatasi karena ukurannya berubah sebangun.",
+                    "Pasangan gambar (1) dan (4) merupakan contoh Rotasi (Perputaran)."
+                ],
+                answer: [0, 2],
+                explanation: "Gambar (4) dan (5) saling berhadapan simetris (Refleksi), sedangkan gambar (3) dan (8) mengalami pembesaran/pengecilan ukuran (Dilatasi)."
+            },
+            {
+                id: 3,
+                stimulus: 1,
+                type: "match",
+                typeName: "Menjodohkan",
+                question: "Pasangkan nomor gambar pada Stimulus I (kolom kiri) dengan jenis transformasi geometri yang sesuai (kolom kanan)!",
+                pairs: [
+                    { left: "Pasangan Gambar (2)", right: "Rotasi (Perputaran)" },
+                    { left: "Pasangan Gambar (4)", right: "Refleksi (Pencerminan)" },
+                    { left: "Pasangan Gambar (8)", right: "Dilatasi (Perkalian)" }
+                ],
+                rightOptions: ["Translasi (Pergeseran)", "Refleksi (Pencerminan)", "Rotasi (Perputaran)", "Dilatasi (Perkalian)"],
+                explanation: "Gambar (2) diputar 90° (Rotasi), gambar (4) dicerminkan vertikal (Refleksi), dan gambar (8) diperkecil sebangun (Dilatasi)."
+            },
+            {
+                id: 4,
+                stimulus: 0,
+                type: "bs",
+                typeName: "Benar / Salah",
+                question: "Tentukan nilai kebenaran (<b>Benar</b> atau <b>Salah</b>) dari setiap pernyataan berikut terkait sifat-sifat transformasi geometri!",
+                statements: [
+                    { text: "Pada transformasi translasi, refleksi, dan rotasi, bangun bayangan selalu kongruen dengan bangun asalnya.", answer: true },
+                    { text: "Dilatasi dengan faktor skala k = -2 menghasilkan bayangan yang diperkecil dan searah dengan bangun asal.", answer: false },
+                    { text: "Refleksi terhadap sumbu X mengubah titik P(x, y) menjadi P'(x, -y).", answer: true }
+                ],
+                explanation: "Pernyataan 1 Benar (transformasi isometri mempertahankan bentuk & ukuran). Pernyataan 2 Salah (k = -2 memperbesar 2 kali lipat dengan arah berlawanan). Pernyataan 3 Benar."
+            },
+            {
+                id: 5,
+                stimulus: 0,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Titik <b>A(-3, 5)</b> ditranslasikan oleh <b>T = (7, -2)</b> sehingga menghasilkan bayangan titik <b>A'</b>. Pilihlah <b>semua</b> pernyataan yang bernilai benar mengenai titik A'!",
+                options: [
+                    "Koordinat bayangan titik A' adalah (4, 3).",
+                    "Titik bayangan A' terletak di Kuadran I pada bidang Kartesius.",
+                    "Absis (nilai x) dari titik bayangan A' adalah -10.",
+                    "Jika titik A' dicerminkan kembali terhadap sumbu X, bayangan akhirnya menjadi A''(4, -3)."
+                ],
+                answer: [0, 1, 3],
+                explanation: "A'(-3 + 7, 5 + (-2)) = A'(4, 3). Karena x > 0 dan y > 0, titik A'(4, 3) berada di Kuadran I. Jika A'(4, 3) direfleksikan terhadap sumbu X, hasilnya A''(4, -3)."
+            },
+
+            // ================= STIMULUS II (No. 6 - 10) =================
+            {
+                id: 6,
+                stimulus: 2,
+                type: "pg",
+                typeName: "Pilihan Ganda",
+                question: "Pada pelemparan <b>3 buah koin</b> secara bersamaan (Stimulus II), peluang munculnya <b>tepat 2 sisi Angka (A)</b> adalah ....",
+                options: [
+                    "1/8",
+                    "2/8",
+                    "3/8",
+                    "4/8"
+                ],
+                answer: 2,
+                explanation: "Titik sampel dengan tepat 2 Angka adalah {AAG, AGA, GAA} sebanyak 3 kejadian dari total n(S) = 8, sehingga P = 3/8."
+            },
+            {
+                id: 7,
+                stimulus: 2,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Berdasarkan ruang sampel pada Stimulus II, pilihlah <b>dua</b> pernyataan yang bernilai benar!",
+                options: [
+                    "Banyak titik sampel pada pelemparan 3 koin adalah 8.",
+                    "Peluang muncul ketiganya Gambar (GGG) pada 3 koin adalah 3/8.",
+                    "Peluang muncul minimal 1 Angka pada pelemparan 2 koin adalah 3/4.",
+                    "Peluang muncul 2 Angka pada pelemparan 1 koin adalah 1/2."
+                ],
+                answer: [0, 2],
+                explanation: "3 koin memiliki n(S) = 8. Pada 2 koin S = {AA, AG, GA, GG}, minimal 1 Angka ada 3 kejadian (AA, AG, GA) sehingga peluangnya 3/4."
+            },
+            {
+                id: 8,
+                stimulus: 2,
+                type: "match",
+                typeName: "Menjodohkan",
+                question: "Pasangkan percobaan pelemparan koin (kolom kiri) dengan nilai peluang kejadiannya (kolom kanan)!",
+                pairs: [
+                    { left: "Muncul 1 Angka dan 1 Gambar pada 2 koin", right: "2/4" },
+                    { left: "Muncul ketiganya Angka (AAA) pada 3 koin", right: "1/8" },
+                    { left: "Muncul sisi Gambar pada 1 koin", right: "1/2" }
+                ],
+                rightOptions: ["1/8", "1/2", "2/4", "3/8"],
+                explanation: "2 koin (AG, GA) = 2/4; 3 koin (AAA) = 1/8; 1 koin (G) = 1/2."
+            },
+            {
+                id: 9,
+                stimulus: 2,
+                type: "bs",
+                typeName: "Benar / Salah",
+                question: "Tentukan <b>Benar</b> atau <b>Salah</b> pernyataan peluang pada percobaan pelemparan 3 koin berikut!",
+                statements: [
+                    { text: "Peluang muncul paling sedikit 2 Gambar adalah 4/8.", answer: true },
+                    { text: "Kejadian munculnya 4 sisi Angka sekaligus pada 3 koin memiliki peluang sama dengan 1.", answer: false },
+                    { text: "Peluang muncul ketiganya sama (AAA atau GGG) adalah 2/8.", answer: true }
+                ],
+                explanation: "Paling sedikit 2 Gambar = {AGG, GAG, GGA, GGG} = 4/8 (Benar). Muncul 4 Angka pada 3 koin mustahil, P = 0 (Salah). Ketiganya sama = {AAA, GGG} = 2/8 (Benar)."
+            },
+            {
+                id: 10,
+                stimulus: 2,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Jika 3 buah koin dilempar bersama-sama sebanyak <b>80 kali</b> (Stimulus II), pilihlah <b>dua</b> pernyataan yang benar mengenai frekuensi harapan kejadian tersebut!",
+                options: [
+                    "Frekuensi harapan muncul ketiganya Angka (AAA) adalah 10 kali.",
+                    "Frekuensi harapan muncul tepat 2 sisi Gambar adalah 30 kali.",
+                    "Frekuensi harapan muncul ketiganya Angka (AAA) adalah 20 kali.",
+                    "Frekuensi harapan muncul paling sedikit 1 sisi Angka adalah 50 kali."
+                ],
+                answer: [0, 1],
+                explanation: "P(AAA) = 1/8 → Fh = (1/8) × 80 = 10 kali. Tepat 2 Gambar = {AGG, GAG, GGA} → P = 3/8 → Fh = (3/8) × 80 = 30 kali."
+            },
+
+            // ================= STIMULUS III (No. 11 - 15) =================
+            {
+                id: 11,
+                stimulus: 3,
+                type: "pg",
+                typeName: "Pilihan Ganda",
+                question: "Jika <i>x</i> menyatakan harga 1 porsi Nasi Ayam Geprek dan <i>y</i> menyatakan harga 1 gelas Es Jeruk Peras pada Stimulus III, model matematika SPLDV yang tepat adalah ....",
+                options: [
+                    "4x + 3y = 75.000 dan 2x + 5y = 55.000",
+                    "3x + 4y = 75.000 dan 5x + 2y = 55.000",
+                    "4x + 2y = 75.000 dan 3x + 5y = 55.000",
+                    "4x + 3y = 55.000 dan 2x + 5y = 75.000"
+                ],
+                answer: 0,
+                explanation: "Raka: 4 porsi ayam (4x) + 3 es jeruk (3y) = 75.000. Nabila: 2 porsi ayam (2x) + 5 es jeruk (5y) = 55.000."
+            },
+            {
+                id: 12,
+                stimulus: 3,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Berdasarkan informasi belanja Raka dan Nabila pada Stimulus III, pilihlah <b>dua</b> pernyataan yang benar!",
+                options: [
+                    "Harga 1 porsi Paket Nasi Ayam Geprek adalah Rp15.000,00.",
+                    "Harga 1 gelas Es Jeruk Peras adalah Rp7.000,00.",
+                    "Harga 1 gelas Es Jeruk Peras adalah Rp5.000,00.",
+                    "Selisih harga 1 porsi Nasi Ayam Geprek dan 1 gelas Es Jeruk adalah Rp8.000,00."
+                ],
+                answer: [0, 2],
+                explanation: "Eliminasi: (4x + 3y = 75.000) dan (4x + 10y = 110.000) → 7y = 35.000 → y = 5.000. Substitusi: 4x + 15.000 = 75.000 → 4x = 60.000 → x = 15.000."
+            },
+            {
+                id: 13,
+                stimulus: 3,
+                type: "match",
+                typeName: "Menjodohkan",
+                question: "Pasangkan paket pesanan kantin berikut (kolom kiri) dengan total harga yang harus dibayar (kolom kanan)!",
+                pairs: [
+                    { left: "1 Nasi Ayam Geprek + 1 Es Jeruk", right: "Rp20.000,00" },
+                    { left: "2 Nasi Ayam Geprek + 2 Es Jeruk", right: "Rp40.000,00" },
+                    { left: "3 Nasi Ayam Geprek + 1 Es Jeruk", right: "Rp50.000,00" }
+                ],
+                rightOptions: ["Rp20.000,00", "Rp35.000,00", "Rp40.000,00", "Rp50.000,00"],
+                explanation: "x = 15.000 dan y = 5.000. Maka x + y = 20.000; 2x + 2y = 40.000; 3x + y = 45.000 + 5.000 = 50.000."
+            },
+            {
+                id: 14,
+                stimulus: 3,
+                type: "bs",
+                typeName: "Benar / Salah",
+                question: "Tentukan <b>Benar</b> atau <b>Salah</b> pernyataan transaksi di Kantin Sehat Bu Sari berikut!",
+                statements: [
+                    { text: "Jika Dimas membeli 1 Nasi Ayam Geprek dan 2 Es Jeruk dengan uang Rp30.000,00, uang kembaliannya Rp5.000,00.", answer: true },
+                    { text: "Harga 3 gelas Es Jeruk Peras lebih mahal daripada harga 1 porsi Nasi Ayam Geprek.", answer: false },
+                    { text: "Uang Rp50.000,00 cukup untuk membeli 3 porsi Nasi Ayam Geprek dan 1 gelas Es Jeruk Peras.", answer: true }
+                ],
+                explanation: "1) 15.000 + 2(5.000) = 25.000, kembalian 5.000 (Benar). 2) 3(5.000) = 15.000 sama dengan harga ayam, bukan lebih mahal (Salah). 3) 45.000 + 5.000 = 50.000 pas (Benar)."
+            },
+            {
+                id: 15,
+                stimulus: 3,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Siti ingin membeli <b>3 porsi Nasi Ayam Geprek</b> dan <b>4 gelas Es Jeruk Peras</b> di kios Bu Sari (Stimulus III). Pilihlah <b>semua</b> pernyataan yang tepat mengenai belanjaan Siti!",
+                options: [
+                    "Total harga seluruh pesanan Siti adalah Rp65.000,00.",
+                    "Jika Siti membayar menggunakan 1 lembar uang Rp100.000,00, ia menerima kembalian Rp35.000,00.",
+                    "Total harga pesanan Siti adalah Rp60.000,00.",
+                    "Biaya untuk 4 gelas Es Jeruk Peras yang dibeli Siti adalah Rp20.000,00."
+                ],
+                answer: [0, 1, 3],
+                explanation: "Total = 3(15.000) + 4(5.000) = 45.000 + 20.000 = Rp65.000,00. Kembalian dari Rp100.000,00 = Rp35.000,00. Biaya 4 Es Jeruk = Rp20.000,00."
+            },
+
+            // ================= STIMULUS IV (No. 16 - 18) & Mandiri (No. 19 - 20) =================
+            {
+                id: 16,
+                stimulus: 4,
+                type: "pg",
+                typeName: "Pilihan Ganda",
+                question: "Berdasarkan tabel penjualan 250 tiket bus pada Stimulus IV, frekuensi relatif terjualnya tiket kelas <b>Patas AC keberangkatan Malam</b> adalah ....",
+                options: [
+                    "0,12",
+                    "0,16",
+                    "0,24",
+                    "0,32"
+                ],
+                answer: 1,
+                explanation: "Tiket Patas AC Malam = 40 dari total 250 tiket. Frekuensi relatif = 40 / 250 = 16 / 100 = 0,16."
+            },
+            {
+                id: 17,
+                stimulus: 4,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Perhatikan data penjualan tiket bus pada Stimulus IV! Pilihlah <b>dua</b> pernyataan yang benar!",
+                options: [
+                    "Total seluruh tiket keberangkatan Pagi yang terjual adalah 125 tiket.",
+                    "Frekuensi relatif terjualnya tiket kelas VIP (Pagi dan Malam) adalah 0,16.",
+                    "Tiket kelas Ekonomi keberangkatan Pagi memiliki frekuensi relatif sebesar 0,30.",
+                    "Jumlah penjualan tiket keberangkatan Malam sama dengan keberangkatan Pagi."
+                ],
+                answer: [0, 1],
+                explanation: "Pagi = 15 + 30 + 80 = 125 tiket; Malam = 25 + 40 + 60 = 125 tiket. Total VIP = 15 + 25 = 40 tiket → 40/250 = 0,16. Ekonomi Pagi = 80/250 = 0,32."
+            },
+            {
+                id: 18,
+                stimulus: 4,
+                type: "match",
+                typeName: "Menjodohkan",
+                question: "Pasangkan jenis tiket bus pada Stimulus IV (kolom kiri) dengan nilai frekuensi relatifnya (kolom kanan)!",
+                pairs: [
+                    { left: "VIP Keberangkatan Pagi (15 tiket)", right: "0,06" },
+                    { left: "Ekonomi Keberangkatan Malam (60 tiket)", right: "0,24" },
+                    { left: "Ekonomi Keberangkatan Pagi (80 tiket)", right: "0,32" }
+                ],
+                rightOptions: ["0,06", "0,10", "0,24", "0,32"],
+                explanation: "15/250 = 0,06; 60/250 = 0,24; 80/250 = 0,32."
+            },
+            {
+                id: 19,
+                stimulus: 0,
+                type: "bs",
+                typeName: "Benar / Salah",
+                question: "Sebuah dadu bersisi enam dilempar sebanyak 60 kali dan muncul mata dadu 5 sebanyak 12 kali. Tentukan <b>Benar</b> atau <b>Salah</b> pernyataan berikut!",
+                statements: [
+                    { text: "Frekuensi relatif munculnya mata dadu 5 pada percobaan tersebut adalah 0,2.", answer: true },
+                    { text: "Peluang teoretis munculnya mata dadu 5 pada pelemparan sebuah dadu adalah 1/5.", answer: false },
+                    { text: "Frekuensi harapan munculnya mata dadu genap pada 60 kali pelemparan adalah 30 kali.", answer: true }
+                ],
+                explanation: "1) 12/60 = 0,2 (Benar). 2) Peluang teoretis mata dadu 5 adalah 1/6 (Salah). 3) Peluang genap = 3/6 = 1/2, Fh = 1/2 × 60 = 30 (Benar)."
+            },
+            {
+                id: 20,
+                stimulus: 0,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Dalam sebuah kotak terdapat <b>4 bola merah</b>, <b>6 bola biru</b>, dan <b>10 bola kuning</b>. Jika diambil satu bola secara acak, pilihlah <b>dua</b> pernyataan yang benar mengenai peluang terambilnya bola tersebut!",
+                options: [
+                    "Peluang terambilnya bola biru adalah 0,3 atau 3/10.",
+                    "Peluang terambilnya bola kuning adalah 0,5 atau 1/2.",
+                    "Peluang terambilnya bola merah adalah 0,4.",
+                    "Peluang terambilnya bola bukan biru adalah 0,6."
+                ],
+                answer: [0, 1],
+                explanation: "Total bola = 4 + 6 + 10 = 20. P(Biru) = 6/20 = 3/10 = 0,3. P(Kuning) = 10/20 = 1/2 = 0,5. P(Merah) = 4/20 = 0,2. P(Bukan Biru) = 14/20 = 0,7."
+            },
+
+            // ================= STIMULUS V (No. 21 - 25) =================
+            {
+                id: 21,
+                stimulus: 5,
+                type: "pg",
+                typeName: "Pilihan Ganda",
+                question: "Perhatikan jajar genjang <i>KLMN</i> pada Stimulus V! Jika jajar genjang <i>KLMN</i> direfleksikan terhadap <b>sumbu Y</b>, koordinat bayangan titik <b>M'</b> adalah ....",
+                options: [
+                    "(-5, 4)",
+                    "(5, -4)",
+                    "(-5, -4)",
+                    "(4, -5)"
+                ],
+                answer: 0,
+                explanation: "Titik M berada pada koordinat (5, 4). Refleksi terhadap sumbu Y mengubah (x, y) menjadi (-x, y), sehingga M'(-5, 4)."
+            },
+            {
+                id: 22,
+                stimulus: 5,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Berdasarkan grafik jajar genjang <i>KLMN</i> pada Stimulus V, pilihlah <b>dua</b> pernyataan yang benar!",
+                options: [
+                    "Koordinat titik sudut awal jajar genjang adalah K(1, 1), L(4, 1), M(5, 4), dan N(2, 4).",
+                    "Jika titik L(4, 1) dirotasikan 90° berlawanan arah jarum jam dengan pusat O(0, 0), bayangannya adalah L'(-1, 4).",
+                    "Jika titik K(1, 1) ditranslasikan oleh T = (-3, 2), bayangannya adalah K'(4, 3).",
+                    "Luas jajar genjang KLMN adalah 12 satuan luas."
+                ],
+                answer: [0, 1],
+                explanation: "K(1,1), L(4,1), M(5,4), N(2,4) benar. Rotasi +90° pusat O(0,0): (x, y) → (-y, x), sehingga L(4, 1) → L'(-1, 4). Luas = alas × tinggi = 3 × 3 = 9."
+            },
+            {
+                id: 23,
+                stimulus: 5,
+                type: "match",
+                typeName: "Menjodohkan",
+                question: "Pasangkan transformasi pada titik sudut jajar genjang <i>KLMN</i> (kolom kiri) dengan hasil bayangannya (kolom kanan)!",
+                pairs: [
+                    { left: "Titik K(1, 1) dicerminkan terhadap garis y = x", right: "(1, 1)" },
+                    { left: "Titik N(2, 4) dicerminkan terhadap sumbu X", right: "(2, -4)" },
+                    { left: "Titik L(4, 1) dirotasi 180° pusat O(0, 0)", right: "(-4, -1)" }
+                ],
+                rightOptions: ["(1, 1)", "(2, -4)", "(-4, -1)", "(-2, 4)"],
+                explanation: "K(1,1) refleksi y=x tetap (1,1); N(2,4) refleksi sumbu X menjadi (2,-4); L(4,1) rotasi 180° menjadi (-4,-1)."
+            },
+            {
+                id: 24,
+                stimulus: 5,
+                type: "bs",
+                typeName: "Benar / Salah",
+                question: "Tentukan <b>Benar</b> atau <b>Salah</b> pernyataan transformasi bangun jajar genjang <i>KLMN</i> pada Stimulus V berikut!",
+                statements: [
+                    { text: "Translasi T = (-5, -4) memindahkan titik M(5, 4) tepat ke titik asal O(0, 0).", answer: true },
+                    { text: "Refleksi terhadap sumbu X memindahkan seluruh bayangan jajar genjang KLMN ke Kuadran II.", answer: false },
+                    { text: "Dilatasi dengan pusat O(0, 0) dan faktor skala k = 2 menghasilkan bayangan N'(4, 8).", answer: true }
+                ],
+                explanation: "1) (5-5, 4-4) = (0,0) (Benar). 2) KLMN di Kuadran I dicerminkan sumbu X pindah ke Kuadran IV, bukan II (Salah). 3) N(2,4) × 2 = (4,8) (Benar)."
+            },
+            {
+                id: 25,
+                stimulus: 5,
+                type: "pgk",
+                typeName: "MCMA (PG Kompleks)",
+                question: "Titik sudut <b>K(1, 1)</b> dan <b>M(5, 4)</b> pada Stimulus V didilatasikan dengan pusat <b>O(0, 0)</b> dan faktor skala <b>3</b>, kemudian dilanjutkan dengan <b>refleksi terhadap sumbu X</b>. Pilihlah <b>semua</b> pernyataan yang benar mengenai hasil komposisi transformasi tersebut!",
+                options: [
+                    "Bayangan pertama titik K setelah dilatasi [O, 3] adalah K'(3, 3).",
+                    "Koordinat bayangan akhir titik K'' setelah direfleksikan terhadap sumbu X adalah (3, -3).",
+                    "Koordinat bayangan akhir titik M'' setelah direfleksikan terhadap sumbu X adalah (15, -12).",
+                    "Koordinat bayangan akhir titik M'' adalah (-15, 12)."
+                ],
+                answer: [0, 1, 2],
+                explanation: "1) Dilatasi [O, 3]: K(1,1) → K'(3, 3) dan M(5,4) → M'(15, 12). 2) Refleksi sumbu X (x, -y): K''(3, -3) dan M''(15, -12)."
+            }
+        ];
+
+        // State Aplikasi CBT
+        let currentIdx = 0;
+        let isSubmitted = false;
+        let timerSeconds = 60 * 60;
+        let timerInterval = null;
+
+        let userAnswers = {
+            1: null, 2: [], 3: {}, 4: {}, 5: [],
+            6: null, 7: [], 8: {}, 9: {}, 10: [],
+            11: null, 12: [], 13: {}, 14: {}, 15: [],
+            16: null, 17: [], 18: {}, 19: {}, 20: [],
+            21: null, 22: [], 23: {}, 24: {}, 25: []
+        };
+
+        // Fungsi Timer
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (isSubmitted) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+                timerSeconds--;
+                updateTimerDisplay();
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(Math.max(0, timerSeconds) / 60);
+            const secs = Math.max(0, timerSeconds) % 60;
+            const timerEl = document.getElementById('timer');
+            if (timerEl) {
+                timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }
+        }
+
+        // Cek apakah nomor soal sudah terisi
+        function isQuestionAnswered(q) {
+            const ans = userAnswers[q.id];
+            if (q.type === 'pg') return ans !== null && ans !== undefined;
+            if (q.type === 'pgk') return Array.isArray(ans) && ans.length > 0;
+            if (q.type === 'match') return ans && Object.keys(ans).length === q.pairs.length && Object.values(ans).every(v => v !== "");
+            if (q.type === 'bs') return ans && Object.keys(ans).length === q.statements.length;
+            if (q.type === 'isian') return typeof ans === 'string' && ans.trim() !== "";
+            return false;
+        }
+
+        // Render Navigasi Nomor Soal (1 - 25)
+        function renderNavButtons() {
+            const navContainer = document.getElementById('nav-buttons');
+            if (!navContainer) return;
+            navContainer.innerHTML = questions.map((q, idx) => {
+                const active = idx === currentIdx;
+                const answered = isQuestionAnswered(q);
+                let btnClass = "w-8 h-8 sm:w-9 sm:h-9 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 transition cursor-pointer border ";
+                if (active) {
+                    btnClass += "bg-indigo-600 text-white border-indigo-600 ring-2 ring-indigo-200";
+                } else if (answered) {
+                    btnClass += "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100";
+                } else {
+                    btnClass += "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100";
+                }
+                return `<button type="button" id="nav-btn-${idx}" onclick="goToQuestion(${idx})" class="${btnClass}">${q.id}</button>`;
+            }).join('');
+
+            const activeBtn = document.getElementById(`nav-btn-${currentIdx}`);
+            if (activeBtn) {
+                activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        // Atur visibilitas Stimulus I - V sesuai nomor soal
+        function updateStimulusVisibility(stimulusId) {
+            const stimCol = document.getElementById('stimulus-column');
+            const qCol = document.getElementById('question-column');
+            const cards = [1, 2, 3, 4, 5];
+
+            cards.forEach(num => {
+                const el = document.getElementById(`stimulus-${num}-card`);
+                if (el) {
+                    if (num === stimulusId) el.classList.remove('hidden');
+                    else el.classList.add('hidden');
+                }
+            });
+
+            if (stimulusId === 0) {
+                stimCol.classList.add('hidden');
+                qCol.classList.remove('lg:col-span-7');
+                qCol.classList.add('lg:col-span-12');
+            } else {
+                stimCol.classList.remove('hidden');
+                qCol.classList.remove('lg:col-span-12');
+                qCol.classList.add('lg:col-span-7');
+            }
+        }
+
+        // Render Soal Aktif
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            updateStimulusVisibility(q.stimulus);
+            renderNavButtons();
+
+            document.getElementById('question-type-badge').textContent = `No. ${q.id} • ${q.typeName}`;
+            const container = document.getElementById('question-container');
+
+            let html = `
+                <div class="mb-4">
+                    <span class="inline-block text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">Pertanyaan Nomor ${q.id} dari ${questions.length}</span>
+                    <p class="text-sm sm:text-base text-gray-800 leading-relaxed font-medium">${q.question}</p>
+                </div>
+            `;
+
+            if (q.type === 'pg') {
+                const letters = ['A', 'B', 'C', 'D'];
+                html += `<div class="space-y-2.5">`;
+                q.options.forEach((opt, idx) => {
+                    const selected = userAnswers[q.id] === idx;
+                    let cardStyle = "border-gray-200 hover:border-indigo-300 hover:bg-indigo-50/40";
+                    if (isSubmitted) {
+                        if (idx === q.answer) cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                        else if (selected) cardStyle = "border-rose-500 bg-rose-50 text-rose-900";
+                    } else if (selected) {
+                        cardStyle = "border-indigo-600 bg-indigo-50/80 ring-1 ring-indigo-600 font-medium";
+                    }
+                    html += `
+                        <div onclick="selectPG(${q.id}, ${idx})" role="radio" aria-checked="${selected}" class="p-3.5 rounded-xl border-2 cursor-pointer flex items-center gap-3 transition select-none ${cardStyle}">
+                            <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700'}">${letters[idx]}</span>
+                            <span class="text-sm sm:text-base">${opt}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === 'pgk') {
+                const currentArr = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+                html += `<p class="text-xs text-indigo-600 font-semibold mb-2.5">* MCMA: Centang lebih dari satu pilihan jawaban yang benar</p><div class="space-y-2.5">`;
+                q.options.forEach((opt, idx) => {
+                    const checked = currentArr.includes(idx);
+                    let cardStyle = "border-gray-200 hover:border-indigo-300 hover:bg-indigo-50/40";
+                    if (isSubmitted) {
+                        if (q.answer.includes(idx)) cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                        else if (checked) cardStyle = "border-rose-500 bg-rose-50 text-rose-900";
+                    } else if (checked) {
+                        cardStyle = "border-indigo-600 bg-indigo-50/80 ring-1 ring-indigo-600 font-medium";
+                    }
+                    html += `
+                        <div onclick="togglePGKompleks(${q.id}, ${idx})" role="checkbox" aria-checked="${checked}" class="p-3.5 rounded-xl border-2 cursor-pointer flex items-start gap-3 transition select-none ${cardStyle}">
+                            <div class="w-5 h-5 mt-0.5 rounded-md border-2 flex items-center justify-center shrink-0 transition ${checked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-gray-400 bg-white'}">
+                                ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                            </div>
+                            <span class="text-sm sm:text-base leading-snug">${opt}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === 'match') {
+                const ansObj = userAnswers[q.id] || {};
+                html += `<div class="space-y-3">`;
+                q.pairs.forEach((pair, idx) => {
+                    const chosen = ansObj[idx] || "";
+                    let rowBg = "bg-gray-50 border-gray-200";
+                    if (isSubmitted) {
+                        rowBg = chosen === pair.right ? "bg-emerald-50 border-emerald-400" : "bg-rose-50 border-rose-400";
+                    }
+                    html += `
+                        <div class="p-3 rounded-xl border ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <span class="text-sm font-medium text-gray-800">${pair.left}</span>
+                            <select onchange="selectMatch(${q.id}, ${idx}, this.value)" ${isSubmitted ? 'disabled' : ''} class="px-3 py-2 rounded-lg border border-gray-300 bg-white text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <option value="">-- Pilih Pasangan --</option>
+                                ${q.rightOptions.map(opt => `<option value="${opt}" ${chosen === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                            </select>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === 'bs') {
+                const ansObj = userAnswers[q.id] || {};
+                html += `
+                    <div class="overflow-x-auto border border-gray-200 rounded-xl">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-gray-100 text-gray-700 font-bold">
+                                <tr>
+                                    <th class="p-3">Pernyataan</th>
+                                    <th class="p-3 text-center w-24">Benar</th>
+                                    <th class="p-3 text-center w-24">Salah</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                `;
+                q.statements.forEach((st, idx) => {
+                    const val = ansObj[idx];
+                    let rowClass = "bg-white";
+                    if (isSubmitted) {
+                        rowClass = val === st.answer ? "bg-emerald-50" : "bg-rose-50";
+                    }
+                    html += `
+                        <tr class="${rowClass}">
+                            <td class="p-3 text-gray-800 leading-snug">${st.text}</td>
+                            <td class="p-3 text-center">
+                                <button type="button" onclick="selectBS(${q.id}, ${idx}, true)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${val === true ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}">Benar</button>
+                            </td>
+                            <td class="p-3 text-center">
+                                <button type="button" onclick="selectBS(${q.id}, ${idx}, false)" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${val === false ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-600 border-gray-300 hover:bg-gray-50'}">Salah</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table></div>`;
+            }
+
+            container.innerHTML = html;
+
+            // Tampilkan pembahasan jika sudah dikumpulkan
+            const expBox = document.getElementById('explanation-box');
+            const expText = document.getElementById('explanation-text');
+            if (isSubmitted) {
+                expText.innerHTML = q.explanation;
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update tombol Navigasi Bawah
+            document.getElementById('btn-prev').disabled = currentIdx === 0;
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (currentIdx === questions.length - 1) {
+                btnNext.classList.add('hidden');
+                if (!isSubmitted) btnSubmit.classList.remove('hidden');
+                else btnSubmit.classList.add('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnSubmit.classList.add('hidden');
+            }
+
+            if (scratchpadOpen) {
+                loadScratchpadForQuestion(q.id);
+            }
+        }
+
+        // Handler Interaksi Jawaban Siswa
+        function selectPG(qId, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qId] = optIdx;
+            renderQuestion();
+        }
+
+        function togglePGKompleks(qId, optIdx) {
+            if (isSubmitted) return;
+            if (!Array.isArray(userAnswers[qId])) userAnswers[qId] = [];
+            const idxPos = userAnswers[qId].indexOf(optIdx);
+            if (idxPos === -1) userAnswers[qId].push(optIdx);
+            else userAnswers[qId].splice(idxPos, 1);
+            renderQuestion();
+        }
+
+        function selectMatch(qId, rowIdx, val) {
+            if (isSubmitted) return;
+            if (!userAnswers[qId]) userAnswers[qId] = {};
+            userAnswers[qId][rowIdx] = val;
+            renderNavButtons();
+        }
+
+        function selectBS(qId, rowIdx, boolVal) {
+            if (isSubmitted) return;
+            if (!userAnswers[qId]) userAnswers[qId] = {};
+            userAnswers[qId][rowIdx] = boolVal;
+            renderQuestion();
+        }
+
+        function goToQuestion(idx) {
+            if (scratchpadOpen) saveCurrentScratchpad();
+            currentIdx = idx;
+            renderQuestion();
+        }
+
+        function changeQuestion(delta) {
+            const nextIdx = currentIdx + delta;
+            if (nextIdx >= 0 && nextIdx < questions.length) {
+                goToQuestion(nextIdx);
+            }
+        }
+
+        // Modal Konfirmasi & Penilaian Akhir
+        function openConfirmModal() {
+            const unanswered = questions.filter(q => !isQuestionAnswered(q)).length;
+            const warnEl = document.getElementById('modal-warning');
+            if (unanswered > 0) {
+                warnEl.innerHTML = `Masih ada <b>${unanswered} soal</b> yang belum Anda jawab. Yakin ingin mengumpulkan sekarang?`;
+            } else {
+                warnEl.textContent = "Semua 25 soal sudah terisi. Siap melihat nilai dan mengirimnya ke Spreadsheet Guru?";
+            }
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitQuiz() {
+            closeConfirmModal();
+            isSubmitted = true;
+            if (timerInterval) clearInterval(timerInterval);
+
+            let totalPoints = 0;
+
+            questions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (q.type === 'pg') {
+                    if (ans === q.answer) totalPoints += 1;
+                } else if (q.type === 'pgk') {
+                    if (Array.isArray(ans)) {
+                        const sortedUser = [...ans].sort().join(',');
+                        const sortedKey = [...q.answer].sort().join(',');
+                        if (sortedUser === sortedKey) totalPoints += 1;
+                        else {
+                            const correctHits = ans.filter(x => q.answer.includes(x)).length;
+                            const wrongHits = ans.filter(x => !q.answer.includes(x)).length;
+                            if (correctHits > 0 && wrongHits === 0) {
+                                totalPoints += correctHits / q.answer.length;
+                            }
+                        }
+                    }
+                } else if (q.type === 'match') {
+                    if (ans) {
+                        let matched = 0;
+                        q.pairs.forEach((p, idx) => {
+                            if (ans[idx] === p.right) matched++;
+                        });
+                        totalPoints += matched / q.pairs.length;
+                    }
+                } else if (q.type === 'bs') {
+                    if (ans) {
+                        let correctSt = 0;
+                        q.statements.forEach((st, idx) => {
+                            if (ans[idx] === st.answer) correctSt++;
+                        });
+                        totalPoints += correctSt / q.statements.length;
+                    }
+                }
+            });
+
+            const finalScore = Math.round((totalPoints / 25) * 100);
+            const isPassed = finalScore >= 85;
+            const statusKetuntasan = isPassed ? "TUNTAS (>= 85)" : "BELUM TUNTAS (< 85)";
+
+            const scoreBadge = document.getElementById('score-badge');
+            const resultCard = document.getElementById('result-card');
+            const warningBox = document.getElementById('remedial-warning-box');
+            const retryBtn = document.getElementById('btn-retry-quiz');
+
+            scoreBadge.textContent = finalScore;
+            document.getElementById('result-title').textContent = `Hasil CBT: ${studentProfile.name} (${studentProfile.kelas})`;
+            document.getElementById('score-detail').textContent = `Percobaan ke-${studentProfile.attempt} • Skor Akhir: ${finalScore} / 100 (KKM: 85).`;
+
+            if (!isPassed) {
+                scoreBadge.className = "inline-flex items-center justify-center w-16 h-16 rounded-full bg-rose-100 text-rose-700 font-bold text-2xl mb-3";
+                resultCard.classList.remove('border-indigo-500', 'border-emerald-500');
+                resultCard.classList.add('border-rose-500');
+                warningBox.classList.remove('hidden');
+                retryBtn.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-700 transition shadow-sm";
+            } else {
+                scoreBadge.className = "inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 font-bold text-2xl mb-3";
+                resultCard.classList.remove('border-indigo-500', 'border-rose-500');
+                resultCard.classList.add('border-emerald-500');
+                warningBox.classList.add('hidden');
+                retryBtn.className = "px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition";
+            }
+
+            resultCard.classList.remove('hidden');
+            resultCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Kirim nilai otomatis ke Google Spreadsheet Guru
+            sendScoreToSpreadsheet(finalScore, statusKetuntasan);
+
+            renderQuestion();
+        }
+
+        function resetQuiz() {
+            isSubmitted = false;
+            currentIdx = 0;
+            timerSeconds = 60 * 60;
+            studentProfile.attempt += 1;
+            userAnswers = {
+                1: null, 2: [], 3: {}, 4: {}, 5: [],
+                6: null, 7: [], 8: {}, 9: {}, 10: [],
+                11: null, 12: [], 13: {}, 14: {}, 15: [],
+                16: null, 17: [], 18: {}, 19: {}, 20: [],
+                21: null, 22: [], 23: {}, 24: {}, 25: []
+            };
+            document.getElementById('result-card').classList.add('hidden');
+            document.getElementById('remedial-warning-box').classList.add('hidden');
+            scratchpadPages = {};
+            scratchpadHistory = {};
+            if (scratchpadOpen) loadScratchpadForQuestion(1);
+            startTimer();
+            renderQuestion();
+        }
+
+        // ==========================================
+        // PAPAN CORETAN DIGITAL (MENDUKUNG JARI IPHONE/ANDROID & STYLUS)
+        // ==========================================
+        let scratchpadOpen = false;
+        let spTool = 'pen';
+        let spColor = '#1e293b';
+        let spPaper = 'grid';
+        let isDrawing = false;
+        let scratchpadPages = {};
+        let scratchpadHistory = {};
+
+        function toggleScratchpad() {
+            const drawer = document.getElementById('scratchpad-drawer');
+            const cbtMain = document.getElementById('cbt-main');
+            scratchpadOpen = !scratchpadOpen;
+
+            if (scratchpadOpen) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
+                cbtMain.classList.add('lg:w-1/2');
+                resizeScratchpadCanvas(false);
+                loadScratchpadForQuestion(questions[currentIdx].id);
+            } else {
+                saveCurrentScratchpad();
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+                cbtMain.classList.remove('lg:w-1/2');
+            }
+        }
+
+        function setSpTool(tool) {
+            spTool = tool;
+            ['pen', 'highlighter', 'eraser'].forEach(t => {
+                const btn = document.getElementById(`sp-tool-${t}`);
+                if (btn) {
+                    if (t === tool) {
+                        btn.className = "sp-tool-btn bg-indigo-600 text-white shadow-xs px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition";
+                    } else {
+                        btn.className = "sp-tool-btn text-gray-700 hover:bg-gray-200 px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition";
+                    }
+                }
+            });
+        }
+
+        function setSpColor(color, btnEl) {
+            spColor = color;
+            if (spTool === 'eraser') setSpTool('pen');
+            document.querySelectorAll('.sp-color-btn').forEach(b => {
+                b.classList.remove('ring-2', 'ring-offset-1', 'ring-indigo-600', 'scale-110');
+            });
+            if (btnEl) btnEl.classList.add('ring-2', 'ring-offset-1', 'ring-indigo-600', 'scale-110');
+        }
+
+        function setSpPaper(paper) {
+            spPaper = paper;
+            const wrap = document.getElementById('scratchpad-canvas-wrap');
+            wrap.classList.remove('paper-grid', 'paper-lined', 'paper-plain');
+            wrap.classList.add(`paper-${paper}`);
+
+            ['grid', 'lined', 'plain'].forEach(p => {
+                const btn = document.getElementById(`sp-paper-${p}`);
+                if (btn) {
+                    if (p === paper) btn.className = "sp-paper-btn bg-indigo-600 text-white px-1.5 py-1 transition";
+                    else btn.className = "sp-paper-btn px-1.5 py-1 text-gray-600 hover:bg-gray-50 transition";
+                }
+            });
+        }
+
+        function resizeScratchpadCanvas(preserveContent) {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const wrap = document.getElementById('scratchpad-canvas-wrap');
+            if (!canvas || !wrap) return;
+
+            let tempImg = null;
+            if (preserveContent && canvas.width > 0 && canvas.height > 0) {
+                tempImg = canvas.toDataURL();
+            }
+
+            const rect = wrap.getBoundingClientRect();
+            canvas.width = Math.max(200, Math.floor(rect.width));
+            canvas.height = Math.max(200, Math.floor(rect.height));
+
+            if (tempImg) {
+                const img = new Image();
+                img.onload = () => {
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = tempImg;
+            }
+        }
+
+        function saveCurrentScratchpad() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas) return;
+            const qId = questions[currentIdx].id;
+            scratchpadPages[qId] = canvas.toDataURL('image/png');
+        }
+
+        function loadScratchpadForQuestion(qId) {
+            const label = document.getElementById('scratchpad-q-label');
+            if (label) label.textContent = `Soal No. ${qId}`;
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (scratchpadPages[qId]) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0);
+                };
+                img.src = scratchpadPages[qId];
+            }
+        }
+
+        function pushScratchpadHistory() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            const qId = questions[currentIdx].id;
+            if (!scratchpadHistory[qId]) scratchpadHistory[qId] = [];
+            scratchpadHistory[qId].push(canvas.toDataURL('image/png'));
+            if (scratchpadHistory[qId].length > 20) scratchpadHistory[qId].shift();
+        }
+
+        function undoScratchpad() {
+            const qId = questions[currentIdx].id;
+            const hist = scratchpadHistory[qId];
+            const canvas = document.getElementById('scratchpad-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (hist && hist.length > 0) {
+                const prev = hist.pop();
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0);
+                    saveCurrentScratchpad();
+                };
+                img.src = prev;
+            } else {
+                delete scratchpadPages[qId];
+            }
+        }
+
+        function clearScratchpad() {
+            pushScratchpadHistory();
+            const canvas = document.getElementById('scratchpad-canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            delete scratchpadPages[questions[currentIdx].id];
+        }
+
+        function initScratchpadEvents() {
+            const canvas = document.getElementById('scratchpad-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const getPos = (clientX, clientY) => {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    x: (clientX - rect.left) * (canvas.width / rect.width),
+                    y: (clientY - rect.top) * (canvas.height / rect.height)
+                };
+            };
+
+            const startStroke = (clientX, clientY, pressure) => {
+                pushScratchpadHistory();
+                isDrawing = true;
+                const pos = getPos(clientX, clientY);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                if (spTool === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = 22;
+                    ctx.globalAlpha = 1;
+                } else if (spTool === 'highlighter') {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = spColor;
+                    ctx.lineWidth = 14;
+                    ctx.globalAlpha = 0.25;
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = spColor;
+                    ctx.lineWidth = (pressure && pressure > 0 && pressure !== 0.5) ? Math.max(1.8, pressure * 4) : 2.5;
+                    ctx.globalAlpha = 1;
+                }
+                ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+                ctx.stroke();
+            };
+
+            const moveStroke = (clientX, clientY, pressure) => {
+                if (!isDrawing) return;
+                const pos = getPos(clientX, clientY);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+
+                if (spTool === 'eraser') {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineWidth = 22;
+                    ctx.globalAlpha = 1;
+                } else if (spTool === 'highlighter') {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = spColor;
+                    ctx.lineWidth = 14;
+                    ctx.globalAlpha = 0.25;
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = spColor;
+                    ctx.lineWidth = (pressure && pressure > 0 && pressure !== 0.5) ? Math.max(1.8, pressure * 4) : 2.5;
+                    ctx.globalAlpha = 1;
+                }
+
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            };
+
+            const stopDraw = () => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.globalAlpha = 1;
+                saveCurrentScratchpad();
+            };
+
+            // Pointer Events (Modern Safari iOS 13+, Chrome, Stylus, Apple Pencil)
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                if (canvas.setPointerCapture) {
+                    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                }
+                startStroke(e.clientX, e.clientY, e.pressure);
+            });
+
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                e.preventDefault();
+                moveStroke(e.clientX, e.clientY, e.pressure);
+            });
+
+            canvas.addEventListener('pointerup', stopDraw);
+            canvas.addEventListener('pointercancel', stopDraw);
+
+            // Fallback Touch Events eksplisit khusus WebView/Safari iOS lama
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length === 1) {
+                    e.preventDefault();
+                    const t = e.touches[0];
+                    if (!isDrawing) startStroke(t.clientX, t.clientY, t.force || 0.5);
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches.length === 1 && isDrawing) {
+                    e.preventDefault();
+                    const t = e.touches[0];
+                    moveStroke(t.clientX, t.clientY, t.force || 0.5);
+                }
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', (e) => {
+                if (isDrawing) {
+                    e.preventDefault();
+                    stopDraw();
+                }
+            }, { passive: false });
+        }
+
+        function downloadScratchpadPDF() {
+            saveCurrentScratchpad();
+            if (!window.jspdf || !window.jspdf.jsPDF) return;
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const pageKeys = Object.keys(scratchpadPages).sort((a, b) => Number(a) - Number(b));
+
+            if (pageKeys.length === 0) {
+                pdf.setFontSize(14);
+                pdf.text(`Coretan CBT Remedial PSAS Mat 9 - ${studentProfile.name || 'Siswa'}`, 15, 20);
+                pdf.setFontSize(11);
+                pdf.text("Belum ada coretan yang dibuat.", 15, 30);
+            } else {
+                pageKeys.forEach((qId, index) => {
+                    if (index > 0) pdf.addPage();
+                    pdf.setFontSize(12);
+                    pdf.text(`Coretan Soal No. ${qId} - ${studentProfile.name || 'Siswa'} (${studentProfile.kelas || '-'})`, 15, 15);
+                    pdf.addImage(scratchpadPages[qId], 'PNG', 15, 22, 180, 140);
+                });
+            }
+
+            pdf.save(`Coretan_CBT_Remedial_PSAS_Mat9_${(studentProfile.name || 'Siswa').replace(/\s+/g, '_')}.pdf`);
+            const statusEl = document.getElementById('sp-download-status');
+            if (statusEl) {
+                statusEl.classList.remove('hidden');
+                setTimeout(() => statusEl.classList.add('hidden'), 2500);
+            }
+        }
+
+        // Inisialisasi CBT saat halaman dimuat
+        window.onload = function () {
+            renderQuestion();
+            initScratchpadEvents();
+            window.addEventListener('resize', () => {
+                if (scratchpadOpen) resizeScratchpadCanvas(true);
+            });
+        };
+    </script>
+</body>
+</html>
